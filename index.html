@@ -1,0 +1,938 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#08090d" />
+  <meta name="description" content="fery — gaming, projects and more." />
+
+  <title>fery — Personal Website</title>
+
+  <style>
+    :root {
+      --bg: #07080c;
+      --bg-soft: #0d0f16;
+      --card: rgba(17, 19, 28, 0.72);
+      --border: rgba(255, 255, 255, 0.09);
+      --text: #f4f5f7;
+      --muted: #9297a7;
+      --accent: #8b5cf6;
+      --accent-2: #22d3ee;
+      --shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 15% 20%, rgba(139, 92, 246, 0.12), transparent 30%),
+        radial-gradient(circle at 85% 70%, rgba(34, 211, 238, 0.08), transparent 30%),
+        var(--bg);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Animated background */
+    .background {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .grid {
+      position: absolute;
+      inset: -50%;
+      width: 200%;
+      height: 200%;
+      opacity: 0.16;
+      background-image:
+        linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+      background-size: 50px 50px;
+      transform: perspective(700px) rotateX(60deg) translateY(-15%);
+      animation: gridMove 18s linear infinite;
+    }
+
+    .orb {
+      position: absolute;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      filter: blur(100px);
+      opacity: 0.12;
+    }
+
+    .orb.one {
+      background: var(--accent);
+      top: -180px;
+      left: -120px;
+      animation: floatOne 10s ease-in-out infinite alternate;
+    }
+
+    .orb.two {
+      background: var(--accent-2);
+      right: -160px;
+      bottom: -150px;
+      animation: floatTwo 12s ease-in-out infinite alternate;
+    }
+
+    @keyframes gridMove {
+      from { transform: perspective(700px) rotateX(60deg) translateY(-15%); }
+      to   { transform: perspective(700px) rotateX(60deg) translateY(5%); }
+    }
+
+    @keyframes floatOne {
+      to { transform: translate(80px, 100px); }
+    }
+
+    @keyframes floatTwo {
+      to { transform: translate(-80px, -70px); }
+    }
+
+    /* Navigation */
+    nav {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(920px, calc(100% - 30px));
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 100;
+      background: rgba(9, 10, 15, 0.72);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .logo {
+      color: white;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 1.1rem;
+      letter-spacing: -0.5px;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 5px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      transition: .2s ease;
+    }
+
+    .nav-links a:hover {
+      color: white;
+      background: rgba(255,255,255,.07);
+    }
+
+    /* Main */
+    main {
+      width: min(1050px, calc(100% - 30px));
+      margin: auto;
+    }
+
+    section {
+      padding: 110px 0 40px;
+      scroll-margin-top: 80px;
+    }
+
+    /* Hero */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding-top: 120px;
+    }
+
+    .hero-content {
+      max-width: 800px;
+    }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: rgba(255,255,255,.035);
+      color: var(--muted);
+      font-size: .82rem;
+      margin-bottom: 22px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      background: #4ade80;
+      border-radius: 50%;
+      box-shadow: 0 0 12px #4ade80;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      50% { opacity: .45; transform: scale(.75); }
+    }
+
+    .hero h1 {
+      font-size: clamp(4rem, 13vw, 8rem);
+      line-height: .85;
+      letter-spacing: -7px;
+      margin-bottom: 25px;
+      font-weight: 900;
+      background: linear-gradient(135deg, #fff 20%, #b9a2ff 50%, #55e8ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      max-width: 590px;
+      margin: auto;
+      color: var(--muted);
+      font-size: 1.08rem;
+      line-height: 1.7;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 30px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: white;
+      padding: 12px 18px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.05);
+      transition: .25s ease;
+      font-weight: 650;
+      font-size: .92rem;
+    }
+
+    .button.primary {
+      background: linear-gradient(135deg, var(--accent), #6d4ae8);
+      border-color: transparent;
+      box-shadow: 0 10px 30px rgba(139,92,246,.2);
+    }
+
+    .button:hover {
+      transform: translateY(-3px);
+      border-color: rgba(255,255,255,.18);
+    }
+
+    /* Section titles */
+    .section-title {
+      margin-bottom: 25px;
+    }
+
+    .eyebrow {
+      color: var(--accent-2);
+      font-size: .75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 7px;
+    }
+
+    h2 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      letter-spacing: -1.5px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      margin-top: 7px;
+    }
+
+    /* Profile */
+    .profile {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 25px;
+    }
+
+    .avatar-card,
+    .glass-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .avatar-card {
+      min-height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .avatar {
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 3rem;
+      font-weight: 900;
+      background:
+        linear-gradient(135deg, rgba(139,92,246,.9), rgba(34,211,238,.8));
+      box-shadow:
+        0 0 0 8px rgba(255,255,255,.035),
+        0 0 70px rgba(139,92,246,.3);
+    }
+
+    .profile-info {
+      padding: 30px;
+    }
+
+    .profile-info h3 {
+      font-size: 1.7rem;
+      margin-bottom: 8px;
+    }
+
+    .profile-info p {
+      color: var(--muted);
+      line-height: 1.7;
+      max-width: 650px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 20px;
+    }
+
+    .tag {
+      padding: 7px 11px;
+      border-radius: 9px;
+      background: rgba(255,255,255,.05);
+      border: 1px solid var(--border);
+      color: #c9ccd5;
+      font-size: .8rem;
+    }
+
+    /* Stats */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .stat {
+      padding: 20px;
+      text-align: center;
+      background: rgba(255,255,255,.025);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.5rem;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: .78rem;
+    }
+
+    /* Games */
+    .game-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+    }
+
+    .game {
+      padding: 22px;
+      min-height: 160px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      transition: .25s ease;
+    }
+
+    .game:hover {
+      transform: translateY(-5px);
+      border-color: rgba(139,92,246,.4);
+    }
+
+    .game-icon {
+      font-size: 2rem;
+    }
+
+    .game h3 {
+      margin-top: 20px;
+    }
+
+    .game p {
+      color: var(--muted);
+      font-size: .82rem;
+      margin-top: 4px;
+    }
+
+    /* PC */
+    .specs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .spec {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 17px 19px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+
+    .spec span:first-child {
+      color: var(--muted);
+    }
+
+    .spec span:last-child {
+      font-weight: 700;
+      text-align: right;
+    }
+
+    /* Artwork */
+    .art-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 15px;
+    }
+
+    .art {
+      min-height: 230px;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      position: relative;
+      background:
+        linear-gradient(135deg, rgba(139,92,246,.25), rgba(34,211,238,.12)),
+        #11131b;
+    }
+
+    .art:first-child {
+      min-height: 475px;
+    }
+
+    .art::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 30% 30%, rgba(139,92,246,.45), transparent 25%),
+        radial-gradient(circle at 70% 70%, rgba(34,211,238,.3), transparent 25%);
+      opacity: .8;
+    }
+
+    .art-content {
+      position: absolute;
+      inset: auto 20px 20px;
+      z-index: 1;
+    }
+
+    .art-content h3 {
+      font-size: 1.4rem;
+    }
+
+    .art-content p {
+      color: #b8bdca;
+      font-size: .85rem;
+      margin-top: 4px;
+    }
+
+    /* Links */
+    .links {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 20px;
+      color: white;
+      text-decoration: none;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      transition: .2s ease;
+    }
+
+    .link:hover {
+      transform: translateX(4px);
+      border-color: rgba(139,92,246,.4);
+    }
+
+    .link small {
+      color: var(--muted);
+      display: block;
+      margin-top: 3px;
+    }
+
+    .arrow {
+      color: var(--muted);
+      font-size: 1.3rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 80px 0 35px;
+      color: #676b78;
+      font-size: .8rem;
+    }
+
+    /* Reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 750px) {
+      nav {
+        top: 10px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      section {
+        padding-top: 90px;
+      }
+
+      .profile,
+      .art-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .game-grid,
+      .specs,
+      .links {
+        grid-template-columns: 1fr;
+      }
+
+      .art:first-child {
+        min-height: 300px;
+      }
+
+      .hero h1 {
+        letter-spacing: -4px;
+      }
+    }
+
+    @media (max-width: 450px) {
+      main {
+        width: min(100% - 20px, 1050px);
+      }
+
+      .hero p {
+        font-size: .95rem;
+      }
+
+      .profile-info {
+        padding: 22px;
+      }
+
+      .stats {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="background">
+    <div class="grid"></div>
+    <div class="orb one"></div>
+    <div class="orb two"></div>
+  </div>
+
+  <nav>
+    <a class="logo" href="#home">fery<span>.</span></a>
+
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#games">Games</a></li>
+      <li><a href="#pc">PC</a></li>
+      <li><a href="#art">Artwork</a></li>
+      <li><a href="#links">Links</a></li>
+    </ul>
+  </nav>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="hero-content reveal">
+        <div class="status">
+          <span class="status-dot"></span>
+          online
+        </div>
+
+        <h1>fery</h1>
+
+        <p>
+          Gamer, PC enthusiast and occasional creator.
+          Welcome to my little corner of the internet.
+        </p>
+
+        <div class="buttons">
+          <a class="button primary" href="#about">Explore ↓</a>
+          <a class="button" href="#links">My links ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="reveal">
+      <div class="section-title">
+        <div class="eyebrow">01 — About</div>
+        <h2>Hey, I'm fery.</h2>
+        <p class="subtitle">A little bit about me.</p>
+      </div>
+
+      <div class="profile">
+        <div class="avatar-card">
+          <!-- Replace "F" with your own image if you want -->
+          <div class="avatar">F</div>
+        </div>
+
+        <div class="glass-card profile-info">
+          <h3>Gaming • Tech • Creativity</h3>
+
+          <p>
+            I spend way too much time playing games, messing with PCs,
+            customizing things and making random projects on the internet.
+          </p>
+
+          <div class="tags">
+            <span class="tag">🎮 Gamer</span>
+            <span class="tag">💻 PC Enthusiast</span>
+            <span class="tag">🎨 Creator</span>
+            <span class="tag">⚡ High FPS enjoyer</span>
+          </div>
+
+          <div class="stats">
+            <div class="stat">
+              <strong>∞</strong>
+              <span>Hours gaming</span>
+            </div>
+
+            <div class="stat">
+              <strong>180</strong>
+              <span>Hz</span>
+            </div>
+
+            <div class="stat">
+              <strong>32GB</strong>
+              <span>RAM</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GAMES -->
+    <section id="games" class="reveal">
+      <div class="section-title">
+        <div class="eyebrow">02 — Games</div>
+        <h2>Currently playing.</h2>
+        <p class="subtitle">Games I keep coming back to.</p>
+      </div>
+
+      <div class="game-grid">
+
+        <div class="game">
+          <div class="game-icon">🔫</div>
+          <div>
+            <h3>Valorant</h3>
+            <p>Competitive FPS</p>
+          </div>
+        </div>
+
+        <div class="game">
+          <div class="game-icon">🟩</div>
+          <div>
+            <h3>Minecraft</h3>
+            <p>Building & survival</p>
+          </div>
+        </div>
+
+        <div class="game">
+          <div class="game-icon">🎯</div>
+          <div>
+            <h3>osu!</h3>
+            <p>Rhythm game</p>
+          </div>
+        </div>
+
+        <div class="game">
+          <div class="game-icon">⚡</div>
+          <div>
+            <h3>Fortnite</h3>
+            <p>Battle royale / Creative</p>
+          </div>
+        </div>
+
+        <div class="game">
+          <div class="game-icon">⭐</div>
+          <div>
+            <h3>Brawl Stars</h3>
+            <p>Mobile gaming</p>
+          </div>
+        </div>
+
+        <div class="game">
+          <div class="game-icon">🎮</div>
+          <div>
+            <h3>More...</h3>
+            <p>Whatever looks fun</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- PC -->
+    <section id="pc" class="reveal">
+      <div class="section-title">
+        <div class="eyebrow">03 — Setup</div>
+        <h2>My PC.</h2>
+        <p class="subtitle">The machine behind the pixels.</p>
+      </div>
+
+      <div class="specs">
+
+        <div class="spec">
+          <span>CPU</span>
+          <span>Ryzen 7 7800X3D</span>
+        </div>
+
+        <div class="spec">
+          <span>GPU</span>
+          <span>Radeon RX 9060 XT</span>
+        </div>
+
+        <div class="spec">
+          <span>RAM</span>
+          <span>32 GB</span>
+        </div>
+
+        <div class="spec">
+          <span>Motherboard</span>
+          <span>Aorus B850 Elite WiFi 7</span>
+        </div>
+
+        <div class="spec">
+          <span>Monitor</span>
+          <span>180 Hz</span>
+        </div>
+
+        <div class="spec">
+          <span>OS</span>
+          <span>Windows 11</span>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ARTWORK -->
+    <section id="art" class="reveal">
+      <div class="section-title">
+        <div class="eyebrow">04 — Showcase</div>
+        <h2>Artwork.</h2>
+        <p class="subtitle">Replace these placeholders with your own artwork.</p>
+      </div>
+
+      <div class="art-grid">
+
+        <div class="art">
+          <div class="art-content">
+            <h3>Featured Artwork</h3>
+            <p>Your main artwork goes here.</p>
+          </div>
+        </div>
+
+        <div class="art">
+          <div class="art-content">
+            <h3>Artwork #02</h3>
+            <p>Another creation.</p>
+          </div>
+        </div>
+
+        <div class="art">
+          <div class="art-content">
+            <h3>Artwork #03</h3>
+            <p>Another creation.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- LINKS -->
+    <section id="links" class="reveal">
+      <div class="section-title">
+        <div class="eyebrow">05 — Find me</div>
+        <h2>My links.</h2>
+        <p class="subtitle">Replace the "#" links with your actual profiles.</p>
+      </div>
+
+      <div class="links">
+
+        <a class="link" href="#" target="_blank" rel="noopener">
+          <div>
+            <strong>Steam</strong>
+            <small>My Steam profile</small>
+          </div>
+          <span class="arrow">↗</span>
+        </a>
+
+        <a class="link" href="#" target="_blank" rel="noopener">
+          <div>
+            <strong>osu!</strong>
+            <small>My osu! profile</small>
+          </div>
+          <span class="arrow">↗</span>
+        </a>
+
+        <a class="link" href="#" target="_blank" rel="noopener">
+          <div>
+            <strong>Discord</strong>
+            <small>Come hang out</small>
+          </div>
+          <span class="arrow">↗</span>
+        </a>
+
+        <a class="link" href="#" target="_blank" rel="noopener">
+          <div>
+            <strong>TikTok</strong>
+            <small>My videos</small>
+          </div>
+          <span class="arrow">↗</span>
+        </a>
+
+        <a class="link" href="https://github.com/" target="_blank" rel="noopener">
+          <div>
+            <strong>GitHub</strong>
+            <small>My projects</small>
+          </div>
+          <span class="arrow">↗</span>
+        </a>
+
+        <a class="link" href="mailto:you@example.com">
+          <div>
+            <strong>Email</strong>
+            <small>Get in touch</small>
+          </div>
+          <span class="arrow">↗</span>
+        </a>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    © <span id="year"></span> fery. Built with HTML, CSS & JavaScript.
+  </footer>
+
+  <script>
+    // Current year
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Scroll reveal
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+
+    document.querySelectorAll(".reveal").forEach((element) => {
+      observer.observe(element);
+    });
+
+    // Small mouse-follow glow
+    const root = document.documentElement;
+
+    document.addEventListener("mousemove", (event) => {
+      const x = (event.clientX / window.innerWidth) * 100;
+      const y = (event.clientY / window.innerHeight) * 100;
+
+      root.style.setProperty("--mouse-x", `${x}%`);
+      root.style.setProperty("--mouse-y", `${y}%`);
+    });
+  </script>
+
+</body>
+</html>
+```
